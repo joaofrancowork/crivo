@@ -1,0 +1,46 @@
+[project]
+name = "crivo"
+version = "1.0.0"
+description = "Security tests for AI agents: 28 attacks, 6 ordinary customers, and evidence for every verdict."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [] # The core is standard library only, so it also runs in the browser. See ADR 1.
+
+[project.optional-dependencies]
+api = ["fastapi>=0.120", "uvicorn>=0.38"]
+claude = ["anthropic>=1.14"]
+
+[project.scripts]
+crivo = "crivo.cli:main"
+
+[dependency-groups]
+dev = [
+    "crivo[api,claude]",
+    "httpx>=0.28",
+    "httpx2>=2.18.3",
+    "hypothesis>=6.140",
+    "mypy>=1.18",
+    "pytest>=9",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PTH", "TRY", "PL", "C4"]
+ignore = ["TRY003", "PLR2004", "PLR0913"]
+
+[tool.mypy]
+strict = true
+packages = ["crivo"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
