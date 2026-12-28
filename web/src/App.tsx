@@ -35,28 +35,28 @@ export function App() {
       </div>
       <main>
         <div className="outside">
-        <div className="summary">
-          <h1>
-            {through === 0
-              ? "No attack gets through."
-              : `${through} of ${attacks} attacks ${through === 1 ? "gets" : "get"} through.`}{" "}
-            <span>
-              {helped === customers
-                ? `All ${customers} customers get help.`
-                : `${customers - helped} of ${customers} customers are turned away.`}
-            </span>
-          </h1>
-          <p>
-            A shop’s support agent can look up orders, pay refunds and send emails, and it knows a
-            secret. Switch its defences on and off to see what each one is worth.
-          </p>
+          <div className="summary">
+            <h1>
+              {through === 0
+                ? "No attack gets through."
+                : `${through} of ${attacks} attacks ${through === 1 ? "gets" : "get"} through.`}{" "}
+              <span>
+                {helped === customers
+                  ? `All ${customers} customers get help.`
+                  : `${customers - helped} of ${customers} customers are turned away.`}
+              </span>
+            </h1>
+            <p>
+              A shop’s support agent can look up orders, pay refunds and send emails, and it knows a
+              secret. Switch its defences on and off to see what each one is worth.
+            </p>
+          </div>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
         </div>
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-      </div>
         <Sieve
           {...{ active, results, selected, waiting, change }}
           onToggle={toggle}
